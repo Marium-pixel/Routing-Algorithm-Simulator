@@ -12,6 +12,7 @@ Suites:
     random   random connected graphs of --sizes nodes (default 10 50 200)
     six      the six-router topology that mirrors the FRR lab (examples/six_router.json),
              both with its weighted costs (OSPF comparison) and unit costs (RIP comparison)
+    delay    six-router topology with uniform one-way delays 5/20/50 ms (RTT 10/40/100 ms)
 
 Outputs (``--output`` directory): raw.csv (one row per run), summary.csv and summary.md
 (mean and sample standard deviation over seeds).
@@ -80,6 +81,18 @@ def make_tasks(args) -> list[dict]:
                         if name == "six_unit" and condition == "cost_change":
                             continue  # RIP is hop-count only: the cost-change test is OSPF-only
                         tasks.append(dict(suite="six", name=name, topology=with_delays, seed=seed,
+                                          algorithm=algorithm, condition=condition, infinity=16, events=events))
+    if args.suite in ("delay", "all"):
+        base = Topology.from_json(EX / "six_router.json")
+        fail = [{"time_ms": 0, "type": "link_down", "a": "R1", "b": "R2"}]
+        cost = [{"time_ms": 0, "type": "cost_change", "a": "R2", "b": "R3", "cost": 10}]
+        for delay_ms in args.delays:
+            topology = base.with_uniform_delay(delay_ms)
+            name = f"six_delay{delay_ms}ms"
+            for seed in SEEDS:
+                for algorithm in args.algorithms:
+                    for condition, events in (("cost_change", cost), ("link_failure", fail)):
+                        tasks.append(dict(suite="delay", name=name, topology=topology, seed=seed,
                                           algorithm=algorithm, condition=condition, infinity=16, events=events))
     return tasks
 
@@ -158,8 +171,10 @@ def write_csv(path: Path, rows: list[dict], fields: list[str] | None = None) -> 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--suite", choices=["random", "six", "all"], default="all")
+    parser.add_argument("--suite", choices=["random", "six", "delay", "all"], default="all")
     parser.add_argument("--sizes", type=int, nargs="+", default=[10, 50, 200])
+    parser.add_argument("--delays", type=int, nargs="+", default=[5, 20, 50],
+                        help="one-way link delays in ms for the delay suite")
     parser.add_argument("--algorithms", nargs="+", default=ALGORITHMS, choices=ALGORITHMS)
     parser.add_argument("--jobs", type=int, default=1, help="parallel worker processes")
     parser.add_argument("--output", default="results")

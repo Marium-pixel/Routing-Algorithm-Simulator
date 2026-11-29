@@ -67,6 +67,13 @@ class ConvergenceTests(unittest.TestCase):
         sim = run_simulation(topo, "ls", [event("cost_change", "R2", "R3", cost=10)])
         self.assertEqual(sim.route_table()["R1"]["R3"]["cost"], 6)
 
+    def test_uniform_delay_scales_convergence(self):
+        base = Topology.from_json(EX / "six_router.json")
+        fail = [event("link_down", "R1", "R2")]
+        fast = run_simulation(base.with_uniform_delay(5), "ls", fail)
+        slow = run_simulation(base.with_uniform_delay(50), "ls", fail)
+        self.assertGreater(slow.get_phase("events").convergence_ms, fast.get_phase("events").convergence_ms)
+
     def test_link_up_resynchronises_after_partition(self):
         # R1-R2-R3 line; cut R2-R3, then restore it: everyone must reach everyone again.
         topo = Topology(["R1", "R2", "R3"], [Link("R1", "R2", 1, 2), Link("R2", "R3", 1, 2)])

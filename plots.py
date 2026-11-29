@@ -89,6 +89,71 @@ def count_to_infinity(trace: list[dict], out: Path) -> None:
     plt.close(fig)
 
 
+def delay_figure(summary: list[dict], out: Path) -> None:
+    rows = [r for r in summary if r["suite"] == "delay" and r["condition"] == "link_failure"]
+    if not rows:
+        return
+    fig, ax = plt.subplots(figsize=(6.2, 3.8))
+    for algorithm, color in COLORS.items():
+        pts = sorted(
+            (int(r["topology"].replace("six_delay", "").replace("ms", "")),
+             float(r["convergence_ms_mean"]), float(r["convergence_ms_std"]))
+            for r in rows if r["algorithm"] == algorithm
+        )
+        if not pts:
+            continue
+        x, y, e = zip(*pts)
+        ax.errorbar(x, y, yerr=e, label=algorithm, color=color, marker=MARKERS[algorithm], capsize=3)
+    ax.set_xlabel("One-way link delay (ms)")
+    ax.set_ylabel("Convergence time after R1–R2 failure (ms)")
+    ax.set_title("Link-failure convergence vs propagation delay")
+    ax.grid(alpha=0.3)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(out / "delay_convergence.png", dpi=150)
+    plt.close(fig)
+
+
+def addressing_figure(out: Path) -> None:
+    fig, ax = plt.subplots(figsize=(9.2, 5.2))
+    pos = {
+        "H1": (-1.2, 1.0), "R1": (0, 1.0), "R2": (1.6, 1.0), "R3": (3.2, 1.0), "H2": (4.4, 1.0),
+        "R4": (0, 0.0), "R5": (1.6, 0.0), "R6": (3.2, 0.0),
+    }
+    edges = [
+        ("H1", "R1", "192.168.1.0/24"),
+        ("R1", "R2", "10.0.0.0/30  c=1"),
+        ("R2", "R3", "10.0.0.4/30  c=1"),
+        ("R3", "H2", "192.168.2.0/24"),
+        ("R1", "R4", "10.0.0.8/30  c=2"),
+        ("R2", "R5", "10.0.0.12/30 c=2"),
+        ("R3", "R6", "10.0.0.16/30 c=2"),
+        ("R4", "R5", "10.0.0.20/30 c=1"),
+        ("R5", "R6", "10.0.0.24/30 c=1"),
+    ]
+    for a, b, _ in edges:
+        ax.plot([pos[a][0], pos[b][0]], [pos[a][1], pos[b][1]], color="#6b7c8a", lw=1.6, zorder=1)
+    for a, b, label in edges:
+        mx, my = (pos[a][0] + pos[b][0]) / 2, (pos[a][1] + pos[b][1]) / 2
+        ax.text(mx, my + 0.12, label, ha="center", va="bottom", fontsize=7, color="#334")
+    loopbacks = {"R1": "10.255.0.1/32", "R2": "10.255.0.2/32", "R3": "10.255.0.3/32",
+                 "R4": "10.255.0.4/32", "R5": "10.255.0.5/32", "R6": "10.255.0.6/32"}
+    hosts = {"H1": "192.168.1.10", "H2": "192.168.2.10"}
+    for name, (x, y) in pos.items():
+        color = "#f4d35e" if name.startswith("H") else "#cfe3f5"
+        ax.scatter([x], [y], s=1400, c=color, edgecolors="#0072B2", zorder=2)
+        ax.text(x, y + 0.02, name, ha="center", va="center", fontsize=10, fontweight="bold", zorder=3)
+        extra = hosts.get(name, loopbacks.get(name, ""))
+        ax.text(x, y - 0.22, extra, ha="center", va="top", fontsize=7)
+    ax.set_xlim(-1.8, 5.0)
+    ax.set_ylim(-0.55, 1.55)
+    ax.set_title("Architecture and addressing plan (FRR lab = simulator topology)")
+    ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(out / "architecture_addressing.png", dpi=150)
+    plt.close(fig)
+
+
 def topology_figure(out: Path) -> None:
     path = Path(__file__).parent / "examples" / "six_router.json"
     topo = Topology.from_json(path)
@@ -112,10 +177,13 @@ def main() -> None:
     results, out = Path(args.results), Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     if (results / "summary.csv").exists():
-        scalability(read(results / "summary.csv"), out)
+        rows = read(results / "summary.csv")
+        scalability(rows, out)
+        delay_figure(rows, out)
     if (results / "count_to_infinity_trace.csv").exists():
         count_to_infinity(read(results / "count_to_infinity_trace.csv"), out)
     topology_figure(out)
+    addressing_figure(out)
     print(f"Figures written to {out}/")
 
 

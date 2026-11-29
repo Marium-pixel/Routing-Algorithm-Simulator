@@ -108,6 +108,13 @@ class Topology:
             link.delay_ms = rng.randint(low, high)
         return copy
 
+    def with_uniform_delay(self, delay_ms: int) -> "Topology":
+        """Copy with every link using the same one-way delay (RTT ≈ 2 × delay)."""
+        copy = self.clone()
+        for link in copy.links:
+            link.delay_ms = delay_ms
+        return copy
+
     def weighted_diameter(self) -> int:
         graph = self.to_networkx()
         best = 0
