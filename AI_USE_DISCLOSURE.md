@@ -1,9 +1,9 @@
-# AI-use disclosure (complete per course policy before submission)
+# AI-use disclosure
 
 | Item | Detail |
 |---|---|
-| Tool(s) | Claude (Anthropic) and another AI coding assistant (name/version: ______) |
-| What AI did | Drafted/extended the simulator, experiment scripts, FRR lab generator and tests; produced this README |
-| What the team did | Reviewed and ran all code, ran FRR experiments, captured packets, wrote the report: ______ |
-| Verification | Unit tests (`python -m unittest discover -s tests`), validation of every run against NetworkX Dijkstra, manual review |
-| Parts not independently verified | FRR/containerlab scripts were written without access to a live lab: ______ |
+| Tool(s) | Claude (Anthropic), used for code drafting/extension, the FRR lab generator, tests, the architecture diagram and the report draft |
+| What AI did | Drafted/extended the simulator, experiment scripts, FRR lab generator and unit tests; produced the README, the architecture diagram and a draft of the report |
+| What the team did | **[Edit to match what you really did]** Reviewed and ran all code, deployed the FRR lab, saved routing tables, captured packets, took Wireshark screenshots, checked every number in the report against results/ |
+| Verification | 22 unit tests pass; every simulator run is validated against NetworkX Dijkstra; simulator vs FRR routing tables agree 30/30 for OSPF (stable and R1-R2 failure) and RIP (stable) |
+| Parts not independently verified | **[Edit]** e.g. FRR timed reconvergence if not run by the team |

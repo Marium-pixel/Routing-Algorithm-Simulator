@@ -72,8 +72,8 @@ def apply(protocol: str, scenario: dict, restore: bool = False) -> None:
 
 
 def wait_for(protocol: str, baseline: tuple, timeout: float) -> bool:
-    end = time.time() + timeout
-    while time.time() < end:
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
         if route_signature(protocol) == baseline:
             ping = netns_exec(protocol, "H1", ["ping", "-c", "2", "-W", "1", H2_IP], check=False, capture=True)
             if ping.returncode == 0:
@@ -103,15 +103,19 @@ def one_run(protocol: str, name: str, scenario: dict, baseline: tuple, duration:
                                  "-i", str(interval), "-c", str(int(duration / interval)), H2_IP], stdout=log)
     time.sleep(4)  # steady-state reference before the event
     t_event = time.time()
+    m_event = time.monotonic()  # immune to WSL clock steps
     apply(protocol, scenario)
     change_s = float("nan")
-    while time.time() - t_event < duration - 6:
+    while time.monotonic() - m_event < duration - 6:
         if route_signature(protocol) != baseline:
-            change_s = round(time.time() - t_event, 3)
+            change_s = round(time.monotonic() - m_event, 3)
             break
         time.sleep(0.1)
     ping.wait()
     result = {"protocol": protocol, "scenario": name, "route_change_s": change_s, **parse_ping(local, t_event)}
+    if not (0 <= result["first_reply_s"] <= 10):  # wall-clock stepped during the run: value is meaningless
+        print("    note: wall clock jumped during this run; first_reply_s discarded", flush=True)
+        result["first_reply_s"] = float("nan")
     apply(protocol, scenario, restore=True)
     return result
 
@@ -132,18 +136,24 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("Waiting for the initial network to converge ...")
-    deadline = time.time() + 180
+    deadline = time.monotonic() + 180
     baseline = route_signature(args.protocol)
-    while baseline == ("none",) and time.time() < deadline:
+    while baseline == ("none",) and time.monotonic() < deadline:
         time.sleep(2)
         baseline = route_signature(args.protocol)
     if baseline == ("none",):
         sys.exit("R1 has no route to LAN B; is the lab deployed and converged?")
     rows = []
+    aborted = False
     for name in scenarios:
+        if aborted:
+            break
         for run in range(1, args.runs + 1):
-            if not wait_for(args.protocol, baseline, 240):
-                sys.exit("network did not return to the baseline route; check the lab")
+            if not wait_for(args.protocol, baseline, 600):
+                print("WARNING: network did not return to the baseline route within 600 s; "
+                      "saving the results collected so far and stopping.", flush=True)
+                aborted = True
+                break
             print(f"{args.protocol} {name} run {run}/{args.runs} ...", flush=True)
             row = one_run(args.protocol, name, SCENARIOS[name], baseline, duration, out_dir)
             row.update(run=run, label=args.label)
