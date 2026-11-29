@@ -18,14 +18,14 @@
       "internalNextHopActiveNum":1,
       "nexthopGroupId":7,
       "installedNexthopGroupId":7,
-      "uptime":"00:02:10",
+      "uptime":"00:00:52",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"172.20.20.1",
           "afi":"ipv4",
-          "interfaceIndex":59,
+          "interfaceIndex":135,
           "interfaceName":"eth0",
           "active":true
         }
@@ -49,16 +49,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":21,
-      "installedNexthopGroupId":21,
-      "uptime":"00:02:07",
+      "nexthopGroupId":18,
+      "installedNexthopGroupId":18,
+      "uptime":"00:00:50",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.9",
           "afi":"ipv4",
-          "interfaceIndex":76,
+          "interfaceIndex":151,
           "interfaceName":"eth1",
           "active":true,
           "weight":1
@@ -83,16 +83,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":21,
-      "installedNexthopGroupId":21,
-      "uptime":"00:02:07",
+      "nexthopGroupId":18,
+      "installedNexthopGroupId":18,
+      "uptime":"00:00:46",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.9",
           "afi":"ipv4",
-          "interfaceIndex":76,
+          "interfaceIndex":151,
           "interfaceName":"eth1",
           "active":true,
           "weight":1
@@ -117,15 +117,15 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":14,
-      "installedNexthopGroupId":14,
-      "uptime":"00:02:10",
+      "nexthopGroupId":13,
+      "installedNexthopGroupId":13,
+      "uptime":"00:00:51",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "directlyConnected":true,
-          "interfaceIndex":76,
+          "interfaceIndex":151,
           "interfaceName":"eth1",
           "active":true
         }
@@ -149,16 +149,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":24,
-      "installedNexthopGroupId":24,
-      "uptime":"00:01:33",
+      "nexthopGroupId":19,
+      "installedNexthopGroupId":19,
+      "uptime":"00:00:50",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.22",
           "afi":"ipv4",
-          "interfaceIndex":79,
+          "interfaceIndex":153,
           "interfaceName":"eth2",
           "active":true,
           "weight":1
@@ -183,16 +183,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":24,
-      "installedNexthopGroupId":24,
-      "uptime":"00:01:33",
+      "nexthopGroupId":19,
+      "installedNexthopGroupId":19,
+      "uptime":"00:00:49",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.22",
           "afi":"ipv4",
-          "interfaceIndex":79,
+          "interfaceIndex":153,
           "interfaceName":"eth2",
           "active":true,
           "weight":1
@@ -217,15 +217,15 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":12,
-      "installedNexthopGroupId":12,
-      "uptime":"00:02:10",
+      "nexthopGroupId":14,
+      "installedNexthopGroupId":14,
+      "uptime":"00:00:51",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "directlyConnected":true,
-          "interfaceIndex":79,
+          "interfaceIndex":153,
           "interfaceName":"eth2",
           "active":true
         }
@@ -249,16 +249,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":24,
-      "installedNexthopGroupId":24,
-      "uptime":"00:01:33",
+      "nexthopGroupId":19,
+      "installedNexthopGroupId":19,
+      "uptime":"00:00:50",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.22",
           "afi":"ipv4",
-          "interfaceIndex":79,
+          "interfaceIndex":153,
           "interfaceName":"eth2",
           "active":true,
           "weight":1
@@ -283,16 +283,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":21,
-      "installedNexthopGroupId":21,
-      "uptime":"00:02:07",
+      "nexthopGroupId":18,
+      "installedNexthopGroupId":18,
+      "uptime":"00:00:50",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.9",
           "afi":"ipv4",
-          "interfaceIndex":76,
+          "interfaceIndex":151,
           "interfaceName":"eth1",
           "active":true,
           "weight":1
@@ -317,16 +317,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":21,
-      "installedNexthopGroupId":21,
-      "uptime":"00:02:07",
+      "nexthopGroupId":18,
+      "installedNexthopGroupId":18,
+      "uptime":"00:00:46",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.9",
           "afi":"ipv4",
-          "interfaceIndex":76,
+          "interfaceIndex":151,
           "interfaceName":"eth1",
           "active":true,
           "weight":1
@@ -351,16 +351,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":21,
-      "installedNexthopGroupId":21,
-      "uptime":"00:02:07",
+      "nexthopGroupId":18,
+      "installedNexthopGroupId":18,
+      "uptime":"00:00:46",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.9",
           "afi":"ipv4",
-          "interfaceIndex":76,
+          "interfaceIndex":151,
           "interfaceName":"eth1",
           "active":true,
           "weight":1
@@ -385,9 +385,9 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":10,
-      "installedNexthopGroupId":10,
-      "uptime":"00:02:10",
+      "nexthopGroupId":12,
+      "installedNexthopGroupId":12,
+      "uptime":"00:00:51",
       "nexthops":[
         {
           "flags":3,
@@ -417,16 +417,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":24,
-      "installedNexthopGroupId":24,
-      "uptime":"00:01:33",
+      "nexthopGroupId":19,
+      "installedNexthopGroupId":19,
+      "uptime":"00:00:50",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.22",
           "afi":"ipv4",
-          "interfaceIndex":79,
+          "interfaceIndex":153,
           "interfaceName":"eth2",
           "active":true,
           "weight":1
@@ -451,16 +451,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":24,
-      "installedNexthopGroupId":24,
-      "uptime":"00:01:33",
+      "nexthopGroupId":19,
+      "installedNexthopGroupId":19,
+      "uptime":"00:00:49",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.22",
           "afi":"ipv4",
-          "interfaceIndex":79,
+          "interfaceIndex":153,
           "interfaceName":"eth2",
           "active":true,
           "weight":1
@@ -487,13 +487,13 @@
       "internalNextHopActiveNum":1,
       "nexthopGroupId":5,
       "installedNexthopGroupId":5,
-      "uptime":"00:02:10",
+      "uptime":"00:00:52",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "directlyConnected":true,
-          "interfaceIndex":59,
+          "interfaceIndex":135,
           "interfaceName":"eth0",
           "active":true
         }
@@ -517,16 +517,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":21,
-      "installedNexthopGroupId":21,
-      "uptime":"00:02:07",
+      "nexthopGroupId":18,
+      "installedNexthopGroupId":18,
+      "uptime":"00:00:50",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.9",
           "afi":"ipv4",
-          "interfaceIndex":76,
+          "interfaceIndex":151,
           "interfaceName":"eth1",
           "active":true,
           "weight":1
@@ -551,16 +551,16 @@
       "internalFlags":8,
       "internalNextHopNum":1,
       "internalNextHopActiveNum":1,
-      "nexthopGroupId":21,
-      "installedNexthopGroupId":21,
-      "uptime":"00:02:07",
+      "nexthopGroupId":18,
+      "installedNexthopGroupId":18,
+      "uptime":"00:00:46",
       "nexthops":[
         {
           "flags":3,
           "fib":true,
           "ip":"10.0.0.9",
           "afi":"ipv4",
-          "interfaceIndex":76,
+          "interfaceIndex":151,
           "interfaceName":"eth1",
           "active":true,
           "weight":1
