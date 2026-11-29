@@ -1,33 +1,60 @@
 # Annotated packet captures
 
-These notes identify protocol, addresses and message types in the FRR lab traces.
-Open the `.pcap` / `.pcapng` files in Wireshark and apply display filters `ospf` or `rip`.
+Open the `.pcapng` files in Wireshark and apply the display filter `ospf` or `rip`. Timestamps are seconds relative to the first packet.
 
-## ospf_r1_eth1.pcap
+## ospf_r1_eth1.pcapng
 
-Packets: **6**
+Captured on R1 eth1 (toward R2) with filter `ip proto 89` while the R1-R2 link was taken down for about 4 s and restored. **38 packets**: 10 Database Description, 16 Hello, 4 LS Ack, 8 LS Update.
 
-| No. | Time | Bytes | Src | Dst | Protocol | Type | Fields |
-|---:|---|---:|---|---|---|---|---|
-| 1 | 1795279203.229322 | 82 | `10.0.0.1` | `224.0.0.5` | OSPF | Hello | router-id 10.255.0.1, area 0.0.0.0, IP proto 89 |
-| 2 | 1795279203.229330 | 82 | `10.0.0.2` | `224.0.0.5` | OSPF | Hello | router-id 10.255.0.2, area 0.0.0.0, IP proto 89 |
-| 3 | 1795279213.230309 | 82 | `10.0.0.2` | `224.0.0.5` | OSPF | Hello | router-id 10.255.0.2, area 0.0.0.0, IP proto 89 |
-| 4 | 1795279213.230419 | 82 | `10.0.0.1` | `224.0.0.5` | OSPF | Hello | router-id 10.255.0.1, area 0.0.0.0, IP proto 89 |
-| 5 | 1795279223.261130 | 82 | `10.0.0.2` | `224.0.0.5` | OSPF | Hello | router-id 10.255.0.2, area 0.0.0.0, IP proto 89 |
-| 6 | 1795279223.262137 | 82 | `10.0.0.1` | `224.0.0.5` | OSPF | Hello | router-id 10.255.0.1, area 0.0.0.0, IP proto 89 |
+| No. | t (s) | Src | Dst | Type | Router ID |
+|---:|---:|---|---|---|---|
+| 1 | 0.000 | `10.0.0.2` | `224.0.0.5` | Hello | 10.255.0.2 |
+| 2 | 0.374 | `10.0.0.1` | `224.0.0.5` | Hello | 10.255.0.1 |
+| 3 | 14.062 | `10.0.0.1` | `224.0.0.5` | Hello | 10.255.0.1 |
+| 4 | 14.062 | `10.0.0.2` | `224.0.0.5` | Hello | 10.255.0.2 |
+| 5 | 23.827 | `10.0.0.2` | `224.0.0.5` | Hello | 10.255.0.2 |
+| 6 | 23.827 | `10.0.0.1` | `224.0.0.5` | Hello | 10.255.0.1 |
+| 7 | 23.827 | `10.0.0.2` | `224.0.0.5` | Database Description | 10.255.0.2 |
+| 8 | 23.828 | `10.0.0.1` | `224.0.0.5` | Database Description | 10.255.0.1 |
+| 9 | 23.828 | `10.0.0.1` | `224.0.0.5` | Database Description | 10.255.0.1 |
+| 10 | 23.828 | `10.0.0.2` | `224.0.0.5` | Database Description | 10.255.0.2 |
+| 11 | 23.829 | `10.0.0.1` | `224.0.0.5` | Database Description | 10.255.0.1 |
+| 12 | 23.829 | `10.0.0.1` | `224.0.0.5` | LS Update | 10.255.0.1 |
+| 13 | 23.829 | `10.0.0.2` | `224.0.0.5` | LS Update | 10.255.0.2 |
+| 14 | 23.829 | `10.0.0.1` | `224.0.0.5` | LS Ack | 10.255.0.1 |
+| 15 | 23.832 | `10.0.0.2` | `224.0.0.5` | LS Ack | 10.255.0.2 |
+| 16 | 33.827 | `10.0.0.2` | `224.0.0.5` | Hello | 10.255.0.2 |
+| 17 | 33.827 | `10.0.0.1` | `224.0.0.5` | Hello | 10.255.0.1 |
+| 18 | 46.916 | `10.0.0.2` | `224.0.0.5` | Hello | 10.255.0.2 |
+| 19 | 46.917 | `10.0.0.1` | `224.0.0.5` | Hello | 10.255.0.1 |
+| 20 | 46.917 | `10.0.0.2` | `224.0.0.5` | Database Description | 10.255.0.2 |
+| 21 | 46.918 | `10.0.0.1` | `224.0.0.5` | Database Description | 10.255.0.1 |
+| 22 | 46.918 | `10.0.0.1` | `224.0.0.5` | Database Description | 10.255.0.1 |
+| 23 | 46.918 | `10.0.0.2` | `224.0.0.5` | Database Description | 10.255.0.2 |
+| 24 | 46.919 | `10.0.0.1` | `224.0.0.5` | Database Description | 10.255.0.1 |
+| 25 | 46.919 | `10.0.0.1` | `224.0.0.5` | LS Update | 10.255.0.1 |
+| 26 | 46.919 | `10.0.0.2` | `224.0.0.5` | LS Update | 10.255.0.2 |
+| 27 | 54.638 | `10.0.0.1` | `224.0.0.5` | LS Update | 10.255.0.1 |
+| 28 | 54.984 | `10.0.0.2` | `224.0.0.5` | LS Update | 10.255.0.2 |
+| 29 | 56.916 | `10.0.0.2` | `224.0.0.5` | Hello | 10.255.0.2 |
+| 30 | 56.916 | `10.0.0.1` | `224.0.0.5` | Hello | 10.255.0.1 |
+| 31 | 61.918 | `10.0.0.1` | `224.0.0.5` | LS Update | 10.255.0.1 |
+| 32 | 61.918 | `10.0.0.2` | `224.0.0.5` | LS Ack | 10.255.0.2 |
+| 33 | 61.918 | `10.0.0.2` | `224.0.0.5` | LS Update | 10.255.0.2 |
+| 34 | 61.918 | `10.0.0.1` | `224.0.0.5` | LS Ack | 10.255.0.1 |
+| 35 | 66.916 | `10.0.0.2` | `224.0.0.5` | Hello | 10.255.0.2 |
+| 36 | 66.916 | `10.0.0.1` | `224.0.0.5` | Hello | 10.255.0.1 |
+| 37 | 76.916 | `10.0.0.1` | `224.0.0.5` | Hello | 10.255.0.1 |
+| 38 | 76.916 | `10.0.0.2` | `224.0.0.5` | Hello | 10.255.0.2 |
 
-**Packet 1 annotation.** Source `10.0.0.1` → destination `224.0.0.5` is OSPF Hello. router-id 10.255.0.1, area 0.0.0.0, IP proto 89.
+## rip_r1_eth1.pcapng
 
-## rip_r1_eth1.pcap
+Captured on R1 eth1 with filter `udp port 520` for 60 s. **5 packets** (RIPv2, UDP 520 -> 520, multicast 224.0.0.9).
 
-Packets: **5**
-
-| No. | Time | Bytes | Src | Dst | Protocol | Type | Fields |
-|---:|---|---:|---|---|---|---|---|
-| 1 | 1795253132.511622 | 146 | `10.0.0.1` | `224.0.0.9` | RIP | v2 Response | UDP 520->520, 5 RTE(s), length 112 |
-| 2 | 1795253132.825487 | 246 | `10.0.0.2` | `224.0.0.9` | RIP | v2 Response | UDP 520->520, 10 RTE(s), length 212 |
-| 3 | 1795253132.870598 | 66 | `10.0.0.1` | `224.0.0.9` | RIP | v2 Request | UDP 520->520, 1 RTE(s), length 32 |
-| 4 | 1795253132.870861 | 246 | `10.0.0.2` | `10.0.0.1` | RIP | v2 Response | UDP 520->520, 10 RTE(s), length 212 |
-| 5 | 1795253155.753274 | 246 | `10.0.0.2` | `224.0.0.9` | RIP | v2 Response | UDP 520->520, 10 RTE(s), length 212 |
-
-**Packet 1 annotation.** Source `10.0.0.1` → destination `224.0.0.9` is RIP v2 Response. UDP 520->520, 5 RTE(s), length 112.
+| No. | t (s) | Src | Dst | Length |
+|---:|---:|---|---|---:|
+| 1 | 0.000 | `10.0.0.1` | `224.0.0.9` | 66 |
+| 2 | 0.000 | `10.0.0.2` | `10.0.0.1` | 246 |
+| 3 | 24.705 | `10.0.0.1` | `224.0.0.9` | 206 |
+| 4 | 30.223 | `10.0.0.2` | `224.0.0.9` | 246 |
+| 5 | 56.710 | `10.0.0.1` | `224.0.0.9` | 206 |
