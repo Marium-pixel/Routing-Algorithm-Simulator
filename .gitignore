@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 frr/lab/*/clab-*/
+CN/
+tmp/
